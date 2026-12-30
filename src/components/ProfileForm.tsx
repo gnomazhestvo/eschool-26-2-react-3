@@ -10,6 +10,7 @@ const EMPTY_PROFILE: ProfileInput = {
    lastName: '',
    firstName: '',
    gender: '',
+   birthDate: '',
 };
 
 export function ProfileForm() {
@@ -51,6 +52,13 @@ export function ProfileForm() {
         ]}
         error={errors.gender?.message}
         {...register('gender')}
+      />
+      <TextField
+        id='birthDate'
+        label='Дата рождения'
+        error={errors.birthDate?.message}
+        type="date"
+        {...register('birthDate')}
       />
       <button className="submit-btn" type="submit">Отправить</button>
     </form>
