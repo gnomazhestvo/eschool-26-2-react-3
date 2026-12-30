@@ -1,0 +1,7 @@
+.text_field {
+  color: gray;
+}
+
+.text_field__text_error {
+  color: red;
+}
