@@ -12,16 +12,16 @@ export function TextField({ id, label, error, ...rest }: TextFieldProps) {
 
   return (
     <div className="text-field">
-      <label htmlFor={id}>{label}</label>
+      <label className="text-field__label" htmlFor={id}>{label}</label>
       <input
-        className={error ? 'text-field__text text-field__text_error' : 'text-field__text'}
+        className={error ? 'text-field__input text-field__input_error' : 'text-field__input'}
         id={id}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
         {...rest}
       />
       {error && (
-        <p id={errorId} role="alert">{error}</p>
+        <p className="text-field__text-error" id={errorId} role="alert">{error}</p>
       )}
     </div>
   );

@@ -1,8 +1,9 @@
-import { type ProfileData, type ProfileInput } from "../schema";
+import type { ProfileData, ProfileInput } from "../schema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { profileSchema } from "../schema";
 import { TextField } from "./TextField";
+import './ProfileForm.css';
 
 const EMPTY_PROFILE: ProfileInput = {
    lastName: '',
@@ -24,7 +25,10 @@ export function ProfileForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate>
+    <form
+      className="profile-form"
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate>
       <TextField
         id='lastName'
         label='Фамилия'
@@ -37,7 +41,7 @@ export function ProfileForm() {
         error={errors.firstName?.message}
         {...register('firstName')}
       />
-      <button type="submit">Отправить</button>
+      <button className="submit-btn" type="submit">Отправить</button>
     </form>
   );
 }
