@@ -25,6 +25,8 @@ const isNotTooOld = (value: string) => {
   return dateNinety < birthDate;
 };
 
+const isConsent = (value: boolean) => value;
+
 export const profileSchema = z.object({
   lastName: z
     .string()
@@ -40,9 +42,12 @@ export const profileSchema = z.object({
     .string()
     .pipe(z.enum(GENDERS, { error: 'Выберите пол' })),
   birthDate: z.iso
-    .date('Укажите дату рождения: ГГГГ-ММ-ДД')
+    .date('Укажите дату рождения')
     .refine(isAdult, 'Вам должно исполниться 18 лет')
-    .refine(isNotTooOld, 'Вы должны быть не старше 90 лет')
+    .refine(isNotTooOld, 'Вы должны быть не старше 90 лет'),
+  consent: z
+    .boolean()
+    .refine(isConsent, 'Необходимо согласие на обработку данных')
 });
 
 export type ProfileInput = z.input<typeof profileSchema>;

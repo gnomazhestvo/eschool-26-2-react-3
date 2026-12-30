@@ -5,12 +5,16 @@ import { profileSchema } from "../schema";
 import { TextField } from "./TextField";
 import './ProfileForm.css';
 import { RadioGroup } from "./RadioGroup";
+import { CheckboxField } from "./CheckboxField";
 
 const EMPTY_PROFILE: ProfileInput = {
-   lastName: '',
-   firstName: '',
-   gender: '',
-   birthDate: '',
+  lastName: '',
+  firstName: '',
+
+  gender: '',
+  birthDate: '',
+
+  consent: false
 };
 
 export function ProfileForm() {
@@ -59,6 +63,12 @@ export function ProfileForm() {
         error={errors.birthDate?.message}
         type="date"
         {...register('birthDate')}
+      />
+      <CheckboxField
+        id='consent'
+        label='Согласие на обработку персональных данных'
+        error={errors.consent?.message}
+        {...register('consent')}
       />
       <button className="submit-btn" type="submit">Отправить</button>
     </form>

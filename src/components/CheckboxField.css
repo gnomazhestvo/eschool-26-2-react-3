@@ -1,0 +1,42 @@
+.checkbox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.checkbox__label {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  width: fit-content;
+  
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+  color: #111827;
+}
+
+.checkbox__input {
+  margin: 2px 0 0 0;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: #3b4d34;
+  cursor: pointer;
+}
+
+.checkbox__input_error {
+  outline: auto #dc2626;
+}
+
+.checkbox__label:has(.checkbox__input_error) {
+  color: #dc2626;
+}
+
+.checkbox__text-error {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #dc2626;
+}
