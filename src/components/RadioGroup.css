@@ -1,0 +1,50 @@
+.radio-group {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
+.radio-group__legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.radio-group__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+
+  font: inherit;
+  font-size: 14px;
+  color: #111827;
+  cursor: pointer;
+}
+
+.radio-group__input {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+  accent-color: #3b4d34;
+}
+
+.radio-group__input_error {
+  outline: 1px solid #dc2626;
+  border-radius: 50%;
+}
+
+.radio-group__text-error {
+  width: 100%;
+  margin: 0px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #dc2626;
+}

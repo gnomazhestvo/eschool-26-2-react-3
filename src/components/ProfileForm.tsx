@@ -4,10 +4,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { profileSchema } from "../schema";
 import { TextField } from "./TextField";
 import './ProfileForm.css';
+import { RadioGroup } from "./RadioGroup";
 
 const EMPTY_PROFILE: ProfileInput = {
    lastName: '',
    firstName: '',
+   gender: '',
 };
 
 export function ProfileForm() {
@@ -40,6 +42,15 @@ export function ProfileForm() {
         label='Имя'
         error={errors.firstName?.message}
         {...register('firstName')}
+      />
+      <RadioGroup
+        legend='Пол'
+        options={[
+          { value: 'male', label: 'Мужской' },
+          { value: 'female', label: 'Женский' },
+        ]}
+        error={errors.gender?.message}
+        {...register('gender')}
       />
       <button className="submit-btn" type="submit">Отправить</button>
     </form>
